@@ -1,0 +1,11 @@
+let int a = 10
+let int b = 20
+let int sum = a + b
+let float pi = 3.14
+let float radius = 5.0
+let float area = pi * radius
+let str greeting = "Hello from MyLang!"
+
+log(greeting)
+log(sum)
+log(area)

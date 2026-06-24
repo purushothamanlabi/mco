@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mylang-native-compiler"
+version = "0.1.0"
+description = "A direct x86-64 Windows PE compiler for the MyLang language."
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "MyLang Contributors" }]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Operating System :: Microsoft :: Windows",
+    "Programming Language :: Python :: 3.10",
+    "Topic :: Software Development :: Compilers",
+]
+
+[project.scripts]
+mylangc = "mylang.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
