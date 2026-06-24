@@ -1,4 +1,4 @@
-"""Typed linear intermediate representation for the MyLang native backend."""
+"""Typed linear intermediate representation for the MCO native backend."""
 
 from __future__ import annotations
 

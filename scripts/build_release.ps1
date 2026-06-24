@@ -11,7 +11,7 @@ $BuildOutput = Join-Path $Root "build\pyinstaller"
     --noconfirm `
     --clean `
     --onefile `
-    --name mylangc `
+    --name mco `
     --paths (Join-Path $Root "src") `
     --distpath $PortableOutput `
     --workpath $BuildOutput `
@@ -22,7 +22,7 @@ if ($LASTEXITCODE -ne 0) {
     throw "PyInstaller failed with exit code $LASTEXITCODE"
 }
 
-$CompilerExe = Join-Path $PortableOutput "mylangc.exe"
+$CompilerExe = Join-Path $PortableOutput "mco.exe"
 if (-not (Test-Path -LiteralPath $CompilerExe)) {
     throw "Release compiler was not created: $CompilerExe"
 }
@@ -45,7 +45,7 @@ if ($Installer) {
     if (-not $IsccPath) {
         $IsccPath = $Iscc.FullName
     }
-    & $IsccPath (Join-Path $Root "installer\mylangc.iss")
+    & $IsccPath (Join-Path $Root "installer\mco.iss")
     if ($LASTEXITCODE -ne 0) {
         throw "Inno Setup failed with exit code $LASTEXITCODE"
     }

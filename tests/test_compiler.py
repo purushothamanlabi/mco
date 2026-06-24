@@ -9,16 +9,16 @@ import subprocess
 import tempfile
 import unittest
 
-from mylang import compile_file
-from mylang.cli import main
-from mylang.lexer import LexError, tokenize
-from mylang.native_backend import NativeBackend
-from mylang.native_ir import lower
-from mylang.parser import Parser
-from mylang.semantic import SemanticAnalyzer, SemanticError
+from mco import compile_file
+from mco.cli import main
+from mco.lexer import LexError, tokenize
+from mco.native_backend import NativeBackend
+from mco.native_ir import lower
+from mco.parser import Parser
+from mco.semantic import SemanticAnalyzer, SemanticError
 
 
-class MyLangCompilerTests(unittest.TestCase):
+class McoCompilerTests(unittest.TestCase):
     def parse_and_analyze(self, source: str):
         program = Parser(tokenize(source)).parse()
         symbols = SemanticAnalyzer().analyze(program)

@@ -1,4 +1,4 @@
-"""Abstract syntax tree nodes for MyLang."""
+"""Abstract syntax tree nodes for MCO."""
 
 from __future__ import annotations
 

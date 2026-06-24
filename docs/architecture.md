@@ -1,4 +1,4 @@
-# MyLang Compiler Architecture
+# MCO Compiler Architecture
 
 ## Target
 
@@ -9,7 +9,7 @@ C runtime.
 ## Pipeline
 
 1. The lexer converts source text into typed tokens.
-2. The parser builds the MyLang AST and preserves left-to-right expressions.
+2. The parser builds the MCO AST and preserves left-to-right expressions.
 3. Semantic analysis validates declarations, names, and types.
 4. Native lowering assigns every variable an eight-byte stack slot and attaches
    resolved expression types to output operations.
@@ -24,7 +24,7 @@ Generated programs use a minimal embedded runtime:
 - `WriteFile` writes bytes to the standard output handle returned by
   `GetStdHandle`.
 - Signed 64-bit integers are converted to decimal in machine code.
-- MyLang floats use IEEE-754 double arithmetic and print with six digits after
+- MCO floats use IEEE-754 double arithmetic and print with six digits after
   the decimal point.
 - Strings are UTF-8, NUL-terminated data stored in `.rdata`.
 - The entry point exits through `ExitProcess(0)`.

@@ -1,4 +1,4 @@
-"""Command-line entry point for the direct-native MyLang compiler."""
+"""Command-line entry point for the direct-native MCO compiler."""
 
 from __future__ import annotations
 
@@ -14,7 +14,7 @@ from .semantic import SemanticAnalyzer, SemanticError
 
 
 def compile_file(source_file: Path, output_file: Path | None = None) -> Path:
-    """Compile one MyLang file directly to a standalone Windows x64 executable."""
+    """Compile one MCO file directly to a standalone Windows x64 executable."""
     source_file = source_file.resolve()
     source = source_file.read_text(encoding="utf-8")
     output_file = output_file or source_file.with_suffix(".exe")
@@ -29,8 +29,8 @@ def compile_file(source_file: Path, output_file: Path | None = None) -> Path:
 
 
 def main(argv: list[str] | None = None) -> int:
-    argument_parser = argparse.ArgumentParser(description="Compile a MyLang .mco file directly to a Windows x64 executable.")
-    argument_parser.add_argument("source", type=Path, help="MyLang source file (.mco)")
+    argument_parser = argparse.ArgumentParser(description="Compile an MCO .mco file directly to a Windows x64 executable.")
+    argument_parser.add_argument("source", type=Path, help="MCO source file (.mco)")
     args = argument_parser.parse_args(argv)
 
     if args.source.suffix.lower() != ".mco":

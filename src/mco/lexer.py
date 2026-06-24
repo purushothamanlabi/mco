@@ -1,4 +1,4 @@
-"""Convert MyLang source text into parser tokens."""
+"""Convert MCO source text into parser tokens."""
 
 from __future__ import annotations
 

@@ -1,4 +1,4 @@
-"""Semantic validation and type resolution for MyLang."""
+"""Semantic validation and type resolution for MCO."""
 
 from __future__ import annotations
 
@@ -6,7 +6,7 @@ from .ast_nodes import BinOp, Expression, Identifier, Literal, LogStmt, Program,
 
 
 class SemanticError(Exception):
-    """Raised when valid syntax has invalid MyLang meaning."""
+    """Raised when valid syntax has invalid MCO meaning."""
 
 
 class SemanticAnalyzer:

@@ -1,4 +1,4 @@
-"""Minimal PE32+ image writer for the MyLang Windows x64 backend."""
+"""Minimal PE32+ image writer for the MCO Windows x64 backend."""
 
 from __future__ import annotations
 

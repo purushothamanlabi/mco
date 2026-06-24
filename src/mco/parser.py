@@ -1,4 +1,4 @@
-"""Parse MyLang tokens into an abstract syntax tree."""
+"""Parse MCO tokens into an abstract syntax tree."""
 
 from __future__ import annotations
 
@@ -7,7 +7,7 @@ from .lexer import Token
 
 
 class ParseError(SyntaxError):
-    """Raised when tokens do not follow the MyLang grammar."""
+    """Raised when tokens do not follow the MCO grammar."""
 
 
 class Parser:
@@ -69,7 +69,7 @@ class Parser:
         return LogStmt(value)
 
     def _parse_expression(self) -> BinOp | Identifier | Literal:
-        # MyLang intentionally evaluates all binary operations left-to-right.
+        # MCO intentionally evaluates all binary operations left-to-right.
         left = self._parse_term()
         while self._current.kind == "OP":
             operator = str(self._consume("OP").value)

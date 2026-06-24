@@ -1,4 +1,4 @@
-"""Direct x86-64 Windows PE backend for MyLang."""
+"""Direct x86-64 Windows PE backend for MCO."""
 
 from __future__ import annotations
 
@@ -17,7 +17,7 @@ IDATA_CHARACTERISTICS = 0xC0000040
 
 
 class NativeCodeError(ValueError):
-    """Raised when MyLang cannot be represented by the native MVP backend."""
+    """Raised when MCO cannot be represented by the native MVP backend."""
 
 
 class CodeBuffer:
@@ -181,7 +181,7 @@ def build_import_table(base_rva: int) -> ImportTable:
 
 
 class NativeBackend:
-    """Compile lowered MyLang operations to a standalone Windows x64 executable."""
+    """Compile lowered MCO operations to a standalone Windows x64 executable."""
 
     def compile(self, program: NativeProgram) -> PeImage:
         pool = DataPool()

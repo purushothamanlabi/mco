@@ -1,4 +1,4 @@
-# MyLang Language Specification
+# MCO Language Specification
 
 > This defines what your programming language looks like. This is your source of truth.
 
@@ -6,7 +6,7 @@
 
 ## 📛 Language Name
 
-**MyLang** - files use the `.mco` extension.
+**MCO** - files use the `.mco` extension.
 
 ---
 
@@ -88,7 +88,7 @@ log("Hello World")
 
 ## 📄 Full Example Program
 
-Here's a complete valid MyLang program:
+Here's a complete valid MCO program:
 
 ```
 let int a = 10
@@ -97,7 +97,7 @@ let int sum = a + b
 let float pi = 3.14
 let float radius = 5.0
 let float area = pi * radius
-let str greeting = "Hello from MyLang!"
+let str greeting = "Hello from MCO!"
 
 log(greeting)
 log(sum)
@@ -106,7 +106,7 @@ log(area)
 
 **Expected Output:**
 ```
-Hello from MyLang!
+Hello from MCO!
 30
 15.700000
 ```

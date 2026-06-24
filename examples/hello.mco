@@ -4,7 +4,7 @@ let int sum = a + b
 let float pi = 3.14
 let float radius = 5.0
 let float area = pi * radius
-let str greeting = "Hello from MyLang!"
+let str greeting = "Hello from MCO!"
 
 log(greeting)
 log(sum)

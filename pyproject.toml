@@ -3,12 +3,12 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "mylang-native-compiler"
+name = "mco-compiler"
 version = "0.1.0"
-description = "A direct x86-64 Windows PE compiler for the MyLang language."
+description = "A direct x86-64 Windows PE compiler for the MCO language."
 readme = "README.md"
 requires-python = ">=3.10"
-authors = [{ name = "MyLang Contributors" }]
+authors = [{ name = "MCO Contributors" }]
 classifiers = [
     "Development Status :: 3 - Alpha",
     "Environment :: Console",
@@ -18,7 +18,7 @@ classifiers = [
 ]
 
 [project.scripts]
-mylangc = "mylang.cli:main"
+mco = "mco.cli:main"
 
 [tool.setuptools]
 package-dir = {"" = "src"}

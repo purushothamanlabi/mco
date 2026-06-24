@@ -1,6 +1,6 @@
-"""PyInstaller bootstrap that preserves the mylang package import context."""
+"""PyInstaller bootstrap that preserves the mco package import context."""
 
-from mylang.cli import main
+from mco.cli import main
 
 
 raise SystemExit(main())

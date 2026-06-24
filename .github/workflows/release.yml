@@ -29,13 +29,13 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release create $env:GITHUB_REF_NAME `
-            .\release\portable\mylangc.exe `
-            .\release\installer\MyLangCompiler-Setup-0.1.0.exe `
+            .\release\portable\mco.exe `
+            .\release\installer\MCOCompiler-Setup-0.1.0.exe `
             --generate-notes
       - name: Upload release artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: mylang-windows-x64
+          name: mco-windows-x64
           path: |
-            release\portable\mylangc.exe
-            release\installer\MyLangCompiler-Setup-0.1.0.exe
+            release\portable\mco.exe
+            release\installer\MCOCompiler-Setup-0.1.0.exe

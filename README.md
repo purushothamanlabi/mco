@@ -1,20 +1,20 @@
-# MyLang Native Compiler
+# MCO Native Compiler
 
-MyLang compiles `.mco` files directly into 64-bit Windows PE executables. The
+MCO compiles `.mco` files directly into 64-bit Windows PE executables. The
 generated programs do not require Python, GCC, an assembler, a linker, or a C
 runtime.
 
 ## User Installation
 
-Download the release installer named `MyLangCompiler-Setup-<version>.exe` and
-run it. The installer places `mylangc.exe` in the selected installation folder
+Download the release installer named `MCOCompiler-Setup-<version>.exe` and
+run it. The installer places `mco.exe` in the selected installation folder
 and creates a Start Menu shortcut.
 
 Run the compiler from the installation directory, or add that directory to your
 user `PATH` and then compile a program with:
 
 ```powershell
-& "${env:ProgramFiles}\MyLang Compiler\mylangc.exe" C:\path\to\program.mco
+& "${env:ProgramFiles}\MCO Compiler\mco.exe" C:\path\to\program.mco
 ```
 
 The compiler writes `program.exe` beside `program.mco`.
@@ -24,7 +24,7 @@ The compiler writes `program.exe` beside `program.mco`.
 ```powershell
 python -m pip install -e .
 python -m unittest discover -s tests -v
-python -m mylang examples\hello.mco
+python -m mco examples\hello.mco
 ```
 
 ## Release Build
@@ -33,7 +33,7 @@ python -m mylang examples\hello.mco
 .\scripts\build_release.ps1
 ```
 
-This produces `release\portable\mylangc.exe`. To also produce the Windows
+This produces `release\portable\mco.exe`. To also produce the Windows
 installer, install Inno Setup 6 and run:
 
 ```powershell

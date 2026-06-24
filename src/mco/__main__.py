@@ -1,4 +1,4 @@
-"""Support `python -m mylang`."""
+"""Support `python -m mco`."""
 
 from .cli import main
 

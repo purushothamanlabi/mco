@@ -1,4 +1,4 @@
-"""Public API for the MyLang native compiler."""
+"""Public API for the MCO native compiler."""
 
 from .cli import compile_file
 
