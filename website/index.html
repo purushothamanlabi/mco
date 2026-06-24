@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MCO Compiler Documentation</title>
+    <meta
+      name="description"
+      content="Documentation and downloads for MCO, a direct-native Windows compiler for .mco programs."
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header" data-header>
+      <a class="brand" href="#top" aria-label="MCO home">
+        <span class="brand-mark">MCO</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span></span>
+        <span></span>
+      </button>
+      <nav id="site-nav" class="site-nav" aria-label="Primary navigation">
+        <a href="#install">Install</a>
+        <a href="#language">Language</a>
+        <a href="#examples">Examples</a>
+        <a href="#downloads">Downloads</a>
+        <a href="https://github.com/purushothamanlabi/mco" target="_blank" rel="noreferrer">GitHub</a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-content">
+          <p class="system-line">Direct native compiler for Windows x64</p>
+          <h1 id="hero-title">
+            <span>MCO turns</span>
+            <span>.mco files</span>
+            <span>into real</span>
+            <span>Windows</span>
+            <span>executables.</span>
+          </h1>
+          <p class="hero-copy">
+            Write a small typed program, compile it with mco.exe, and run the generated exe without Python,
+            GCC, an assembler, or a C runtime.
+          </p>
+          <div class="hero-actions" aria-label="Download actions">
+            <a class="button primary" href="https://github.com/purushothamanlabi/mco/releases/download/v0.1.0/MCOCompiler-Setup-0.1.0.exe">Download installer</a>
+            <a class="button secondary" href="https://github.com/purushothamanlabi/mco/releases/download/v0.1.0/mco.exe">Portable mco.exe</a>
+          </div>
+        </div>
+      </section>
+
+      <section id="install" class="doc-section split-section">
+        <aside class="section-index" aria-label="Documentation sections">
+          <span>On this page</span>
+          <a href="#install">Install</a>
+          <a href="#language">Language</a>
+          <a href="#examples">Examples</a>
+          <a href="#pipeline">Compiler pipeline</a>
+          <a href="#downloads">Downloads</a>
+        </aside>
+        <div class="section-body">
+          <div class="section-heading">
+            <span class="section-number">01</span>
+            <h2>Install MCO</h2>
+          </div>
+          <p>
+            The easiest path is the Windows setup file. The portable executable is useful when you want a single
+            file without an installer.
+          </p>
+          <div class="steps">
+            <article class="step-row">
+              <span class="step-number">1</span>
+              <div>
+                <h3>Download the compiler</h3>
+                <p>Use the installer for normal users, or the portable file for testing.</p>
+              </div>
+            </article>
+            <article class="step-row">
+              <span class="step-number">2</span>
+              <div>
+                <h3>Compile a source file</h3>
+                <div class="code-block">
+                  <button class="copy-button" type="button" data-copy="mco.exe hello.mco">Copy</button>
+                  <pre><code>mco.exe hello.mco</code></pre>
+                </div>
+              </div>
+            </article>
+            <article class="step-row">
+              <span class="step-number">3</span>
+              <div>
+                <h3>Run the generated program</h3>
+                <div class="code-block">
+                  <button class="copy-button" type="button" data-copy=".\hello.exe">Copy</button>
+                  <pre><code>.\hello.exe</code></pre>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="language" class="doc-section band">
+        <div class="section-heading">
+          <span class="section-number">02</span>
+          <h2>Language basics</h2>
+        </div>
+        <div class="language-grid">
+          <article>
+            <h3>Typed variables</h3>
+            <p>MCO supports `int`, `float`, and `str` values. Every declaration starts with `let`.</p>
+            <pre><code>let int count = 42
+let float price = 12.5
+let str name = "MCO"</code></pre>
+          </article>
+          <article>
+            <h3>Left-to-right math</h3>
+            <p>Numeric expressions evaluate in source order for the MVP compiler.</p>
+            <pre><code>let int result = 10 - 3 * 2
+log(result)</code></pre>
+          </article>
+          <article>
+            <h3>Console output</h3>
+            <p>`log(...)` writes one value followed by a newline.</p>
+            <pre><code>log("Hello from MCO")
+log(result)</code></pre>
+          </article>
+        </div>
+      </section>
+
+      <section id="examples" class="doc-section examples-section">
+        <div class="section-heading">
+          <span class="section-number">03</span>
+          <h2>Starter program</h2>
+        </div>
+        <p>Save this as `calculator.mco`, compile it with `mco.exe`, then run `calculator.exe`.</p>
+        <div class="example-shell">
+          <div class="code-block large">
+            <button class="copy-button" type="button" data-copy-target="starter-code">Copy</button>
+            <pre id="starter-code"><code>let int width = 7
+let int height = 6
+let int area = width * height
+let float price = 12.5
+let float quantity = 3.0
+let float total = price * quantity
+let str message = "MCO calculator"
+
+log(message)
+log(area)
+log(total)</code></pre>
+          </div>
+          <div class="terminal-output" aria-label="Expected output">
+            <span>Expected output</span>
+            <pre><code>MCO calculator
+42
+37.500000</code></pre>
+          </div>
+        </div>
+      </section>
+
+      <section id="pipeline" class="doc-section pipeline-section">
+        <div class="section-heading">
+          <span class="section-number">04</span>
+          <h2>Compiler pipeline</h2>
+        </div>
+        <ol class="pipeline" aria-label="Compiler pipeline">
+          <li><span>.mco</span><p>Source text</p></li>
+          <li><span>Tokens</span><p>Lexer output</p></li>
+          <li><span>AST</span><p>Parsed program</p></li>
+          <li><span>x86-64</span><p>Native machine code</p></li>
+          <li><span>PE32+</span><p>Windows executable</p></li>
+        </ol>
+      </section>
+
+      <section id="downloads" class="doc-section downloads-section">
+        <div class="section-heading">
+          <span class="section-number">05</span>
+          <h2>Downloads</h2>
+        </div>
+        <div class="download-table" role="table" aria-label="MCO downloads">
+          <div role="row" class="download-row heading">
+            <span role="columnheader">Artifact</span>
+            <span role="columnheader">Use it for</span>
+            <span role="columnheader">Download</span>
+          </div>
+          <div role="row" class="download-row">
+            <span role="cell">MCOCompiler-Setup-0.1.0.exe</span>
+            <span role="cell">Normal Windows installation</span>
+            <a role="cell" href="https://github.com/purushothamanlabi/mco/releases/download/v0.1.0/MCOCompiler-Setup-0.1.0.exe">Installer</a>
+          </div>
+          <div role="row" class="download-row">
+            <span role="cell">mco.exe</span>
+            <span role="cell">Portable single-file compiler</span>
+            <a role="cell" href="https://github.com/purushothamanlabi/mco/releases/download/v0.1.0/mco.exe">Portable exe</a>
+          </div>
+          <div role="row" class="download-row">
+            <span role="cell">Source code</span>
+            <span role="cell">Compiler development and issues</span>
+            <a role="cell" href="https://github.com/purushothamanlabi/mco">GitHub repo</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>MCO Compiler</span>
+      <span>Direct native Windows executables from `.mco` source.</span>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
